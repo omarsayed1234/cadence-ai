@@ -11,3 +11,5 @@ The repository includes installation instructions, real screenshots, architectur
 This is not a production-ready or fully live-verified release. Earlier Gemini 3.5 service failures left live acceptance partial; physical camera/microphone checks remain pending. No additional live model calls were made for publication. Sessions are temporary and the app is intended for local use.
 
 No blanket open-source license is granted; see LICENSING.md for provenance and dependency obligations.
+
+Browser compatibility note: an initial Linux Playwright Chromium run and retry timed out in the complete synthetic text/settings/export scenario (four other cases passed). CI uses Chrome, matching the successful local five-case baseline. Broader browser compatibility remains an alpha limitation.

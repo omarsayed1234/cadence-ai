@@ -13,3 +13,5 @@
 - **Provider compatibility:** JSON, thinking and token parameter support vary. Task caps and quotas may truncate responses. Not every listed adapter/model has been tested live. No paid billing is enabled by the app.
 - **Portability:** Windows local checks are available. A fresh Docker build and macOS/Linux hardware workflow have not been verified for this portfolio publication.
 - **Licensing:** no blanket source license is granted; legacy/model provenance and AGPL/commercial obligations remain under review. Public visibility does not grant unrestricted reuse.
+
+- **Chromium on Linux CI:** the complete synthetic text/settings/export scenario timed out twice with Playwright Chromium, while the other four browser cases passed. All five passed in the local Chrome baseline. CI now runs the full suite with Chrome as well; this does not establish support for every Chromium/headless combination. No application repair was attempted for this portfolio publication.

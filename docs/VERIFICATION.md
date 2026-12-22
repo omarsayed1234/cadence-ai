@@ -22,7 +22,7 @@ python scripts/security_scan.py
 python scripts/publication_audit.py
 ```
 
-For browser tests, start the backend and built frontend on ports 8000/3000. The default local configuration uses installed Chrome. To use Playwright Chromium, install it with `npx playwright install chromium` and set `PLAYWRIGHT_CHANNEL=chromium`. Linux environments need browser system dependencies and suitable Unicode fonts. CI installs these explicitly.
+For browser tests, start the backend and built frontend on ports 8000/3000. The default local configuration uses installed Chrome. To use Playwright Chromium, install it with `npx playwright install chromium` and set `PLAYWRIGHT_CHANNEL=chromium`. Linux environments need browser system dependencies and suitable Unicode fonts. CI explicitly installs Chrome to match the successful local browser baseline. The initial Linux Chromium run and its retry each passed four cases and timed out in the complete text/settings/export scenario; see KNOWN_LIMITATIONS.md. All five cases remain required in the Chrome CI run.
 
 The existing browser suite uses synthetic demo responses, fake media and mocked browser recognition, and produces ignored exports/screenshots. These tests exercise UI flows, not actual physical hardware or live model quality. The release does not include their generated interview exports or raw machine-specific logs.
 
