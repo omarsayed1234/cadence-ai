@@ -23,7 +23,7 @@
   },
   "live_llm_calls_during_publication": 0,
   "application_integrity": {
-    "unchanged_source_and_test_files": 34,
+    "unchanged_source_and_test_files": 33,
     "application_metadata_only_changes": [
       "backend/app/main.py"
     ],
@@ -52,5 +52,10 @@
     "node_modules and build/cache files",
     "original Git staging objects"
   ],
-  "prerelease": "verification-gated GitHub Actions job prepared; not yet published"
+  "prerelease": "GitHub Actions publishes the alpha after required checks; see repository Releases for current status",
+  "test_harness_adjustment": {
+    "change": "Wait for question heading change and cleared editor before typing the next answer",
+    "regression_condition": "Controlled 100 ms answer-request delay",
+    "application_or_ui_changed": false
+  }
 }

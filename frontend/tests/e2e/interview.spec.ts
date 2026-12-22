@@ -6,6 +6,11 @@ test("Complete synthetic text interview, settings, follow-ups and report exports
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  // Exercise asynchronous question transitions on fast machines as well as CI.
+  await page.route("**/api/interview/answer", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    await route.continue();
+  });
   await page.goto("/");
   await expect(page).toHaveTitle(/Cadence/);
   await expect(
@@ -89,17 +94,23 @@ test("Complete synthetic text interview, settings, follow-ups and report exports
     .fill(
       "SYNTHETIC DEMO RESPONSE: I chose asynchronous processing to absorb traffic spikes, accepting delayed consistency. I would compare p95 latency and failure rates against a baseline.",
     );
+  const firstFollowup = await page.locator(".questionpanel h2").innerText();
   await page
     .getByRole("button", { name: "Submit answer", exact: true })
     .click();
+  await expect(page.locator(".questionpanel h2")).not.toHaveText(firstFollowup);
+  await expect(page.getByRole("textbox", { name: "Your answer", exact: true })).toHaveValue("");
   await page
     .getByRole("textbox", { name: "Your answer", exact: true })
     .fill(
       "SYNTHETIC DEMO RESPONSE: During an incident I first clarified the impact, restored the previous release, and used logs and metrics to isolate the root cause.",
     );
+  const secondCore = await page.locator(".questionpanel h2").innerText();
   await page
     .getByRole("button", { name: "Submit answer", exact: true })
     .click();
+  await expect(page.locator(".questionpanel h2")).not.toHaveText(secondCore);
+  await expect(page.getByRole("textbox", { name: "Your answer", exact: true })).toHaveValue("");
   await page
     .getByRole("textbox", { name: "Your answer", exact: true })
     .fill(

@@ -12,4 +12,4 @@ This is not a production-ready or fully live-verified release. Earlier Gemini 3.
 
 No blanket open-source license is granted; see LICENSING.md for provenance and dependency obligations.
 
-Browser compatibility note: an initial Linux Playwright Chromium run and retry timed out in the complete synthetic text/settings/export scenario (four other cases passed). CI uses Chrome, matching the successful local five-case baseline. Broader browser compatibility remains an alpha limitation.
+Publication testing note: initial Linux CI runs exposed a race in the automated test between submission and the next question. The harness now waits for question transitions and the editor reset, with a controlled request delay. All five browser cases remain required. No application feature or UI was changed. Physical-device and broader browser verification remain limited.

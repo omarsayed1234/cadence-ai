@@ -14,4 +14,4 @@
 - **Portability:** Windows local checks are available. A fresh Docker build and macOS/Linux hardware workflow have not been verified for this portfolio publication.
 - **Licensing:** no blanket source license is granted; legacy/model provenance and AGPL/commercial obligations remain under review. Public visibility does not grant unrestricted reuse.
 
-- **Chromium on Linux CI:** the complete synthetic text/settings/export scenario timed out twice with Playwright Chromium, while the other four browser cases passed. All five passed in the local Chrome baseline. CI now runs the full suite with Chrome as well; this does not establish support for every Chromium/headless combination. No application repair was attempted for this portfolio publication.
+- **Browser coverage:** initial Linux CI runs exposed an automated-test synchronization race, described in VERIFICATION.md. The harness now waits for committed question transitions. This does not establish support for every browser/headless combination or physical device.

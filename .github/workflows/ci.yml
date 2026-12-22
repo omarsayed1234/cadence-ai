@@ -42,7 +42,7 @@ jobs:
           cd frontend
           npm run start -- --hostname 127.0.0.1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000 >/dev/null && break || sleep 1; done
-          PLAYWRIGHT_CHANNEL=chrome DEBUG=pw:api npm run test:e2e
+          PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
   alpha-prerelease:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [backend, frontend]
