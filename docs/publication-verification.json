@@ -1,0 +1,56 @@
+{
+  "version": "v0.1.0-alpha",
+  "status": "Work in Progress",
+  "local_checks": {
+    "backend": {
+      "passed": 116,
+      "failed": 0,
+      "warning": "upstream Starlette/httpx deprecation"
+    },
+    "frontend_unit": {
+      "passed": 9,
+      "failed": 0
+    },
+    "typecheck": "passed",
+    "production_build": "passed",
+    "chrome_browser": {
+      "passed": 5,
+      "failed": 0,
+      "mode": "synthetic demo, fake media and mocked recognition",
+      "scope": "running original application with byte-identical feature/UI source"
+    },
+    "production_build_environment": "isolated source-identical scratch copy with existing locked dependencies; standard Next build and tsc --noEmit"
+  },
+  "live_llm_calls_during_publication": 0,
+  "application_integrity": {
+    "unchanged_source_and_test_files": 34,
+    "application_metadata_only_changes": [
+      "backend/app/main.py"
+    ],
+    "ui_changes": false
+  },
+  "original_source_audit": {
+    "files_scanned": 235,
+    "available_git_objects_scanned": 104,
+    "existing_commits": 0,
+    "credential_pattern_findings": 0,
+    "restricted_report_files_detected_and_excluded": 6
+  },
+  "screenshots": {
+    "count": 3,
+    "manually_reviewed": true,
+    "embedded_metadata_present": false,
+    "content": "setup and empty-key synthetic settings only"
+  },
+  "excluded": [
+    "private CVs and owner context",
+    "interview/session/report exports",
+    "recordings",
+    "private QA evidence and logs",
+    "temporary credentials and environment values",
+    "model weights and original archives",
+    "node_modules and build/cache files",
+    "original Git staging objects"
+  ],
+  "prerelease": "verification-gated GitHub Actions job prepared; not yet published"
+}

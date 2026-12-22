@@ -1,0 +1,15 @@
+# Known limitations — v0.1.0-alpha
+
+- **Work in Progress:** temporary portfolio release; no production SLA or hiring/psychometric validity claim.
+- **Live acceptance is partial:** earlier authorized Gemini 3.5 tests produced genuine extraction, generation, adaptive follow-ups and a subset of evaluations. Repeated HTTP 503 responses prevented completion of the full owner-context interview, several job/language cases and all requested complete scenarios. A successful connection is not complete functional verification. No new live LLM calls were made for publication.
+- **Feedback quality:** structured schemas, source checks and exact evidence constrain output but do not make it objectively correct. Few controlled live examples do not establish broad evaluation accuracy. Review technical advice independently. Illustrative answers may contain hypothetical values that are not candidate achievements.
+- **Synthetic demo:** fixed labeled fixtures, not personalized scoring or real-model evidence.
+- **Temporary memory:** sessions and session keys are held in one process; restart/expiry clears them. No accounts, durable storage, multi-worker consistency or production access control is provided. Opaque session identifiers are not a replacement for authentication on an untrusted server.
+- **Privacy:** reviewed context and answers go to the user-selected provider for live tasks. Contact redaction is imperfect and cannot anonymize a CV. Browser speech recognition may use the browser vendor's service; local Whisper is separate and requires preinstalled weights.
+- **Documents:** searchable PDF/DOCX/TXT are supported with bounded extraction. Scanned images, encrypted PDFs and complicated layouts can need manual correction or searchable export. No automatic OCR service is configured.
+- **Devices:** fake-device and permission-denial automation do not verify a physical camera/mic. Browser MediaRecorder, device selection, speech recognition and TTS availability differ. Recognition may use the OS default mic even when recording uses a selected device.
+- **Optional AI models:** no weights or training data are included. Local Whisper is not ready until its model is installed. Expression analysis is off by default, experimental, uncalibrated for psychological inference and excluded from answer scores.
+- **Reports:** unavailable evaluations are counted and excluded from scores, not set to zero. Partial reports are not complete interview assessments. Arabic PDF needs an installed Unicode font. Layout has been reviewed on controlled English/Arabic cases, not all possible content.
+- **Provider compatibility:** JSON, thinking and token parameter support vary. Task caps and quotas may truncate responses. Not every listed adapter/model has been tested live. No paid billing is enabled by the app.
+- **Portability:** Windows local checks are available. A fresh Docker build and macOS/Linux hardware workflow have not been verified for this portfolio publication.
+- **Licensing:** no blanket source license is granted; legacy/model provenance and AGPL/commercial obligations remain under review. Public visibility does not grant unrestricted reuse.

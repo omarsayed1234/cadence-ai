@@ -1,0 +1,21 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      LLM_PROVIDER: demo
+      LLM_MODEL: synthetic-coach-v1
+      FRONTEND_ORIGINS: http://127.0.0.1:3000,http://localhost:3000
+    init: true
+  frontend:
+    build: ./frontend
+    environment:
+      CADENCE_BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+    init: true

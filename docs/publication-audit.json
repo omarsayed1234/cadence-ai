@@ -1,0 +1,9 @@
+{
+  "scope": "eligible source plus every available blob/commit/tag, including unreferenced local objects",
+  "files_scanned": 72,
+  "commits_scanned": 0,
+  "git_objects_scanned": 0,
+  "findings": [],
+  "status": "pass",
+  "limitations": "Pattern-based scan; manually review screenshots and data provenance. Matched values are never printed."
+}

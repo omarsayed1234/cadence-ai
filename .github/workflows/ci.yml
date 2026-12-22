@@ -1,0 +1,79 @@
+name: Verify Cadence
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+      - run: pip install -r backend/requirements.txt
+      - run: python -m pytest backend/tests -q
+      - run: python scripts/security_scan.py
+      - run: python scripts/publication_audit.py
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - run: npm ci
+        working-directory: frontend
+      - run: npm test && npm run build && npx tsc --noEmit
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Browser tests
+        run: |
+          python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --no-access-log &
+          cd frontend
+          npm run start -- --hostname 127.0.0.1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000 >/dev/null && break || sleep 1; done
+          PLAYWRIGHT_CHANNEL=chromium npm run test:e2e
+  alpha-prerelease:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the portfolio alpha once after verification
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const version = fs.readFileSync('VERSION', 'utf8').trim();
+            if (version !== '0.1.0-alpha') {
+              core.info('This workflow only publishes the initial portfolio alpha.');
+              return;
+            }
+            const tag = `v${version}`;
+            const { owner, repo } = context.repo;
+            try {
+              await github.rest.repos.getReleaseByTag({ owner, repo, tag });
+              core.info('The alpha release already exists; leaving it unchanged.');
+              return;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            const release = await github.rest.repos.createRelease({
+              owner, repo, tag_name: tag, target_commitish: context.sha,
+              name: 'Cadence v0.1.0-alpha — Work in Progress',
+              body: fs.readFileSync('docs/RELEASE_NOTES.md', 'utf8'),
+              draft: false, prerelease: true, make_latest: 'false'
+            });
+            core.info(`Created alpha prerelease: ${release.data.html_url}`);
